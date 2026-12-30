@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPDPShield — India DPDP Act 2023 &amp; Rules 2025 Readiness Platform</title>
+  <meta name="description" content="Production-grade corporate readiness assessment platform mapped to India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (G.S.R. 846(E)). Run a full compliance checkup, quantify penalty exposure, and export board-ready gap registers." />
+  <meta property="og:title" content="DPDPShield — DPDP Act &amp; Rules Readiness Platform" />
+  <meta property="og:description" content="Run a complete, statutory-mapped DPDP Act 2023 &amp; Rules 2025 readiness checkup with live penalty exposure, evidence checklists, and exportable gap roadmaps." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b192c'/%3E%3Cpath d='M16 6l8 3.5v6.2c0 5-3.4 9.6-8 10.8-4.6-1.2-8-5.8-8-10.8V9.5L16 6z' fill='%232563eb'/%3E%3Cpath d='M13 16.5l2.2 2.2 4.3-4.7' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            obsidian: { 950: '#060c17', 900: '#0b1526', 800: '#11223d', 700: '#1b3358' },
+            accent: { 50: '#eef4ff', 100: '#dae7ff', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af' }
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.04)',
+            glow: '0 0 0 1px rgba(37,99,235,0.12), 0 8px 30px rgba(37,99,235,0.10)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-mesh {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.16) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 90%, rgba(99, 102, 241, 0.10) 0px, transparent 50%);
+    }
+    .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.55); border-radius: 9999px; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-obsidian-900/85 glass-nav border-b border-slate-200/80 dark:border-obsidian-700/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+          <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">DPDPShield</span>
+            <span class="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">v2.0 · 2025 RULES</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">Enterprise DPDP Act, 2023 Readiness Suite</p>
+        </div>
+      </button>
+
+      <!-- Stepper Tabs (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-obsidian-800 p-1 rounded-xl border border-slate-200/70 dark:border-obsidian-700" aria-label="Main navigation">
+        <button type="button" data-tab="overview" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i><span>Overview</span>
+        </button>
+        <button type="button" data-tab="profile" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <i data-lucide="building-2" class="w-3.5 h-3.5"></i><span>1. Profile</span>
+        </button>
+        <button type="button" data-tab="audit" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i><span>2. Full Audit</span>
+        </button>
+        <button type="button" data-tab="dashboard" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i><span>3. Dashboard</span>
+        </button>
+        <button type="button" data-tab="roadmap" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <i data-lucide="list-checks" class="w-3.5 h-3.5"></i><span>4. Action Plan</span>
+        </button>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="saveIndicator" class="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Saved locally
+        </span>
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-700 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">Score</span>
+          <span id="navScore" class="font-extrabold font-mono text-slate-900 dark:text-white">0%</span>
+        </div>
+        <button type="button" id="themeToggle" title="Toggle dark/light mode" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-700 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="md:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-800 flex items-center justify-center text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 px-4 py-2 space-y-1">
+      <button type="button" data-tab="overview" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="compass" class="w-4 h-4"></i>Overview
+      </button>
+      <button type="button" data-tab="profile" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="building-2" class="w-4 h-4"></i>1. Company Profile
+      </button>
+      <button type="button" data-tab="audit" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i>2. Full Audit
+      </button>
+      <button type="button" data-tab="dashboard" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="pie-chart" class="w-4 h-4"></i>3. Executive Dashboard
+      </button>
+      <button type="button" data-tab="roadmap" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="list-checks" class="w-4 h-4"></i>4. Action Plan &amp; Export
+      </button>
+    </div>
+
+    <!-- Deadline Ticker Strip -->
+    <div class="bg-obsidian-900 text-slate-200 border-t border-obsidian-700/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Phase 1 (13 Nov 2025) &amp; Phase 2 Consent Managers (13 Nov 2026) <strong class="text-emerald-300">IN FORCE</strong>
+          </span>
+          <span class="hidden sm:inline text-slate-600">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            Phase 3 Core Compliance: <strong class="text-white">13 May 2027</strong>
+            <span id="stripCountdown" class="font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">-- days</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3 text-slate-300 font-mono">
+          <span id="stripProgress">0/0 assessed</span>
+          <span class="text-slate-600">|</span>
+          <span class="hidden sm:inline">Max statutory ceiling: <strong class="text-rose-300">₹250 Cr</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 0: OVERVIEW / LANDING ==================== -->
+    <section id="view-overview" class="space-y-6 fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-700 shadow-soft hero-mesh p-6 sm:p-10">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Built for Indian Startups, Enterprises, DPOs &amp; Legal Teams
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Audit, quantify, and fix your <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">DPDP Act readiness</span> before May 2027.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Run a complete statutory readiness checkup mapped clause-by-clause to India's <strong>Digital Personal Data Protection Act, 2023</strong> and <strong>DPDP Rules, 2025 (G.S.R. 846(E))</strong>. Every control includes required audit evidence, penalty tier weighting, owner tracking, and board-ready exports.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" id="heroStartBtn" class="px-5 py-3 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-sm font-bold shadow-sm transition-all flex items-center gap-2">
+              <span>Start Full Readiness Checkup</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="heroDemoSaasBtn" class="px-4 py-3 rounded-xl border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-all flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+              <span>Try Sample SaaS Audit</span>
+            </button>
+            <button type="button" id="heroDemoEcomBtn" class="px-4 py-3 rounded-xl border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-all flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-indigo-500"></i>
+              <span>Try SDF / E-Commerce (2Cr+)</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-500"></i> 100% client-side privacy (zero data leaves your browser)</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-blue-500"></i> Export CSV, JSON, Print/PDF &amp; Board Summary</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-500"></i> Resume via JSON Import</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Metric Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-obsidian-900 rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 shadow-soft">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white" id="statTotalControls">40+</div>
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">Statutory Controls</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Across 10 core &amp; conditional domains</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-900 rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 shadow-soft">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-rose-600 dark:text-rose-400">₹250 Cr</div>
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">Peak Penalty Ceiling</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Risk-weighted scoring by Section 33 Schedule</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-900 rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 shadow-soft">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400" id="overviewDaysLeft">--</div>
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">Days Until Phase 3</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Core duties live on 13 May 2027</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-900 rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 shadow-soft">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">72 Hrs</div>
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">Breach Reporting SLA</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Plus CERT-In 6-hour incident alignment</p>
+        </div>
+      </div>
+
+      <!-- How It Works + Phased Timeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 p-5 sm:p-6 shadow-soft">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-accent-500"></i> 4-Step Corporate Checkup Workflow
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-800/70 border border-slate-200/70 dark:border-obsidian-700">
+              <div class="text-xs font-mono font-bold text-accent-600 dark:text-blue-400 mb-1">STEP 01</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Tailor Applicability</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Select your role (Fiduciary, SDF, Processor, Consent Manager) and scale triggers so irrelevant rules stay out of your score.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-800/70 border border-slate-200/70 dark:border-obsidian-700">
+              <div class="text-xs font-mono font-bold text-accent-600 dark:text-blue-400 mb-1">STEP 02</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Evidence-Backed Audit</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Switch between Rapid Checkup and Full Audit mode. Every control lists exact proof artifacts, owners, and statutory refs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-800/70 border border-slate-200/70 dark:border-obsidian-700">
+              <div class="text-xs font-mono font-bold text-accent-600 dark:text-blue-400 mb-1">STEP 03</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Quantify Penalty Risk</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">View domain-by-domain charts, compliance mix donuts, and active exposure across the ₹50 Cr to ₹250 Cr penalty Schedule.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-800/70 border border-slate-200/70 dark:border-obsidian-700">
+              <div class="text-xs font-mono font-bold text-accent-600 dark:text-blue-400 mb-1">STEP 04</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Collaborate &amp; Export</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Copy a crisp executive summary for leadership, download Excel-ready CSV/JSON, print a PDF report, or re-import later.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+              <i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-500"></i> Official Commencement Phases
+            </h2>
+            <div class="space-y-3">
+              <div class="flex gap-3 items-start">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-900 dark:text-white">13 Nov 2025 — Phase 1</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">IN FORCE</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Definitions (s.2), Data Protection Board (ss.18–26), RTI amendment (s.44(3)), Rules 1, 2 &amp; 17–21.</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-900 dark:text-white">13 Nov 2026 — Phase 2</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">IN FORCE</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Consent Manager registration &amp; duties (s.6(9), Rule 4, First Schedule) and Board powers (s.27(1)(d)).</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start">
+                <div class="w-2.5 h-2.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-900 dark:text-white">13 May 2027 — Phase 3</span>
+                    <span id="overviewPhase3Badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">UPCOMING</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Core substantive duties: Notice, Consent, Security, Breach, Children, SDF, Rights &amp; Penalties (ss.3–17, 27–34).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-obsidian-700 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Have a saved assessment file?</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-obsidian-700 transition-colors">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+              <input type="file" id="importJsonInputOverview" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: PROFILE & APPLICABILITY ==================== -->
+    <section id="view-profile" class="hidden space-y-6 fade-in">
+      <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Organization Profile &amp; Applicability Engine</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Configure your legal role and operational triggers to dynamically compute your exact statutory scope.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btnDemoSaas" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-300 transition-colors flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Sample SaaS
+            </button>
+            <button type="button" id="btnDemoEcom" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors flex items-center gap-1.5">
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Sample E-Comm (2Cr+)
+            </button>
+            <button type="button" id="btnResetAll" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-700 transition-colors flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Company Metadata -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div>
+            <label for="orgName" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Organization Name</label>
+            <input id="orgName" type="text" placeholder="e.g., Horizon FinTech Pvt. Ltd." class="w-full px-3 py-2 text-sm border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+          </div>
+          <div>
+            <label for="sector" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Industry Sector</label>
+            <select id="sector" class="w-full px-3 py-2 text-sm border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800 focus:outline-none focus:ring-2 focus:ring-accent-500">
+              <option value="SaaS / Technology">SaaS / Technology</option>
+              <option value="E-Commerce / D2C">E-Commerce / D2C</option>
+              <option value="BFSI / FinTech">BFSI / FinTech</option>
+              <option value="Healthcare / HealthTech">Healthcare / HealthTech</option>
+              <option value="EdTech">EdTech</option>
+              <option value="Social Media / Content">Social Media / Content</option>
+              <option value="Online Gaming">Online Gaming</option>
+              <option value="Manufacturing / Enterprise">Manufacturing / Enterprise</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="assessorName" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Lead Assessor / DPO</label>
+            <input id="assessorName" type="text" placeholder="e.g., Legal &amp; InfoSec Team" class="w-full px-3 py-2 text-sm border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+          </div>
+          <div>
+            <label for="assessmentDate" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Assessment Date</label>
+            <input id="assessmentDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+          </div>
+        </div>
+
+        <!-- Role Cards -->
+        <div class="mb-6">
+          <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">1. Primary Statutory Role</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <label class="cursor-pointer border rounded-xl p-4 transition-all flex items-start gap-3 border-slate-200 dark:border-obsidian-700 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/70 dark:has-[:checked]:bg-blue-950/40">
+              <input type="radio" name="role" value="fiduciary" class="mt-0.5 accent-accent-600" checked />
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">Data Fiduciary</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Determines purpose &amp; means of processing <span class="font-mono">s.2(i)</span>.</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-4 transition-all flex items-start gap-3 border-slate-200 dark:border-obsidian-700 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/70 dark:has-[:checked]:bg-blue-950/40">
+              <input type="radio" name="role" value="sdf" class="mt-0.5 accent-accent-600" />
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">Significant Data Fiduciary</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Activates DPO, IDA &amp; annual DPIA <span class="font-mono">s.10, Rule 13</span>.</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-4 transition-all flex items-start gap-3 border-slate-200 dark:border-obsidian-700 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/70 dark:has-[:checked]:bg-blue-950/40">
+              <input type="radio" name="role" value="processor" class="mt-0.5 accent-accent-600" />
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">Data Processor</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Processes solely for a Fiduciary <span class="font-mono">s.2(k), s.8(2)</span>.</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-4 transition-all flex items-start gap-3 border-slate-200 dark:border-obsidian-700 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/70 dark:has-[:checked]:bg-blue-950/40">
+              <input type="radio" name="role" value="consent_manager" class="mt-0.5 accent-accent-600" />
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">Consent Manager</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Rule 4 platform (<span class="text-emerald-600 dark:text-emerald-400 font-semibold">in force</span> since Nov 2026).</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Operational Triggers -->
+        <div class="mb-6">
+          <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">2. Conditional Scale &amp; Processing Triggers</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <label class="cursor-pointer border border-slate-200 dark:border-obsidian-700 rounded-xl p-3.5 flex items-start gap-3 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/50 dark:has-[:checked]:bg-blue-950/30">
+              <input id="flagChildren" type="checkbox" class="mt-0.5 w-4 h-4 accent-accent-600 rounded" />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">Children (&lt;18) / PwD Data</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Verifiable parental consent &amp; ad-tracking ban (<span class="font-mono">s.9</span>, ₹200 Cr tier).</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border border-slate-200 dark:border-obsidian-700 rounded-xl p-3.5 flex items-start gap-3 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/50 dark:has-[:checked]:bg-blue-950/30">
+              <input id="flagThirdSchedule" type="checkbox" class="mt-0.5 w-4 h-4 accent-accent-600 rounded" />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">Third Schedule Scale Threshold</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">E-comm / Social Media (≥2 Cr users) or Online Gaming (≥50 L users).</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border border-slate-200 dark:border-obsidian-700 rounded-xl p-3.5 flex items-start gap-3 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/50 dark:has-[:checked]:bg-blue-950/30">
+              <input id="flagCrossBorder" type="checkbox" class="mt-0.5 w-4 h-4 accent-accent-600 rounded" checked />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">Cross-Border Data Transfers</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Stores or transfers data outside India (<span class="font-mono">s.16, Rule 15</span>).</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border border-slate-200 dark:border-obsidian-700 rounded-xl p-3.5 flex items-start gap-3 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/50 dark:has-[:checked]:bg-blue-950/30">
+              <input id="flagConsentManagerUse" type="checkbox" class="mt-0.5 w-4 h-4 accent-accent-600 rounded" />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">Uses Consent Managers</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Integrates with registered Consent Manager APIs (<span class="font-mono">s.6(7)–(9)</span>).</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border border-slate-200 dark:border-obsidian-700 rounded-xl p-3.5 flex items-start gap-3 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/50 dark:has-[:checked]:bg-blue-950/30">
+              <input id="flagProcessors" type="checkbox" class="mt-0.5 w-4 h-4 accent-accent-600 rounded" checked />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">Third-Party Vendors / Cloud</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Engages cloud, CRM, analytics or payroll processors (<span class="font-mono">s.8(2)</span>).</div>
+              </div>
+            </label>
+            <label class="cursor-pointer border border-slate-200 dark:border-obsidian-700 rounded-xl p-3.5 flex items-start gap-3 hover:border-slate-300 dark:hover:border-obsidian-500 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/50 dark:has-[:checked]:bg-blue-950/30">
+              <input id="flagAi" type="checkbox" class="mt-0.5 w-4 h-4 accent-accent-600 rounded" checked />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">AI / Automated Processing</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Uses LLMs, scoring models, or automated decisioning on user data.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Scope Bar -->
+        <div class="rounded-xl bg-slate-50 dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-700 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div id="applicabilitySummary" class="text-sm text-slate-700 dark:text-slate-300"></div>
+          <button type="button" id="btnStartAudit" class="shrink-0 px-5 py-2.5 bg-accent-600 hover:bg-accent-700 text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm">
+            <span>Launch Full Audit</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FULL AUDIT ==================== -->
+    <section id="view-audit" class="hidden space-y-5 fade-in">
+      <!-- Audit Control Bar -->
+      <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Progress -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700 dark:text-slate-300">Audit Completion Progress</span>
+              <span id="auditProgressLabel" class="font-mono text-accent-600 dark:text-blue-400">0/0 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-obsidian-700 rounded-full overflow-hidden">
+              <div id="auditProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Search & Mode -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+              <input id="searchControls" type="text" placeholder="Search rules, s.8, breach... (/)" class="pl-8 pr-3 py-1.5 text-xs border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800 w-52 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+            </div>
+            <select id="filterAuditStatus" class="px-2.5 py-1.5 text-xs border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800 focus:outline-none focus:ring-2 focus:ring-accent-500">
+              <option value="all">All Statuses</option>
+              <option value="unanswered">Unanswered</option>
+              <option value="gap">Gaps Only</option>
+              <option value="partial">Partial Only</option>
+              <option value="implemented">Implemented</option>
+            </select>
+            <!-- Rapid vs Full Mode Toggle -->
+            <button type="button" id="toggleRapidMode" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 flex items-center gap-1.5 transition-colors">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span id="rapidModeLabel">Full Mode</span>
+            </button>
+            <button type="button" id="btnGoDashboard" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-obsidian-900 dark:bg-accent-600 text-white hover:opacity-90 flex items-center gap-1.5 transition-opacity">
+              <span>Dashboard</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Domain Sidebar -->
+        <aside class="lg:col-span-3 bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-2.5 space-y-1 lg:sticky lg:top-28 max-h-[76vh] overflow-y-auto scrollbar-thin" id="domainSidebar"></aside>
+
+        <!-- Controls Panel -->
+        <div class="lg:col-span-9 space-y-4" id="controlsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EXECUTIVE DASHBOARD ==================== -->
+    <section id="view-dashboard" class="hidden space-y-6 fade-in">
+      <!-- Header Banner -->
+      <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-5 sm:p-6 print-card">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent-600 dark:text-blue-400 bg-accent-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-full mb-2">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Executive Readiness Briefing
+            </div>
+            <h2 id="dashOrgTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white">Organization DPDP Readiness</h2>
+            <p id="dashOrgMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btnCopySummary" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-indigo-500"></i> Copy Board Summary
+            </button>
+            <button type="button" id="btnDashPrint" class="px-3 py-2 text-xs font-bold rounded-lg bg-obsidian-900 dark:bg-accent-600 text-white hover:opacity-90 flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 bg-slate-50/70 dark:bg-obsidian-800/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Weighted Readiness</div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span id="kpiScore" class="text-3xl font-extrabold font-mono text-slate-900 dark:text-white">0%</span>
+              <span id="kpiBand" class="text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+            </div>
+            <p id="kpiScoreSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Conservative (unanswered = 0%)</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 bg-slate-50/70 dark:bg-obsidian-800/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active Penalty Risk</div>
+            <div id="kpiMaxExposure" class="text-2xl sm:text-3xl font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-1.5">₹0 Cr</div>
+            <p id="kpiGapsSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Highest tier with open gaps</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 bg-slate-50/70 dark:bg-obsidian-800/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Audit Completion</div>
+            <div id="kpiCompletion" class="text-3xl font-extrabold font-mono text-accent-600 dark:text-blue-400 mt-1.5">0%</div>
+            <p id="kpiCompletionSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">0 of 0 applicable controls</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-obsidian-700 p-4 bg-slate-50/70 dark:bg-obsidian-800/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Days to Phase 3</div>
+            <div id="kpiDays" class="text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 mt-1.5">--</div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Deadline: 13 May 2027</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-5 print-card">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Readiness by Statutory Domain</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Weighted percentage of implemented controls across your active scope.</p>
+          <div class="relative h-80">
+            <canvas id="domainBarChart"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-5 print-card">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Control Status Distribution</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Breakdown of all applicable controls (excluding N/A).</p>
+          <div class="relative h-64">
+            <canvas id="statusDonutChart"></canvas>
+          </div>
+          <div id="donutLegend" class="grid grid-cols-2 gap-2 mt-4 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Penalty Matrix -->
+      <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-5 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">DPDP Act Schedule — Statutory Penalty Exposure Matrix</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Section 33 ceilings evaluated against your current audit findings. Note: the Board decides actual quantum under s.33(2) factors.</p>
+          </div>
+          <button type="button" id="btnGoRoadmap" class="no-print text-xs font-semibold text-accent-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+            Open Action Plan <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="penaltyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ACTION PLAN & EXPORT ==================== -->
+    <section id="view-roadmap" class="hidden space-y-5 fade-in">
+      <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-5">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Prioritized Remediation Action Plan &amp; Export Hub</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Automatically ranked by statutory penalty ceiling and gap severity. Share or archive your audit in one click.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btnExportCsv" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i> Export CSV (Excel)
+            </button>
+            <button type="button" id="btnExportJson" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4 text-blue-600"></i> Export JSON Backup
+            </button>
+            <label class="cursor-pointer px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 hover:bg-slate-50 dark:hover:bg-obsidian-700 flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i> Import JSON
+              <input type="file" id="importJsonInputRoadmap" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" id="btnRoadmapPrint" class="px-3 py-2 text-xs font-bold rounded-lg bg-obsidian-900 dark:bg-accent-600 text-white hover:opacity-90 flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i> Print / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 no-print">
+          <select id="rmFilterTier" class="px-2.5 py-1.5 text-xs border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800">
+            <option value="all">All Penalty Tiers</option>
+            <option value="250">₹250 Cr Tier (Security)</option>
+            <option value="200">₹200 Cr Tier (Breach / Children)</option>
+            <option value="150">₹150 Cr Tier (SDF)</option>
+            <option value="50">₹50 Cr Tier (Core / Other)</option>
+          </select>
+          <select id="rmFilterStatus" class="px-2.5 py-1.5 text-xs border border-slate-300 dark:border-obsidian-600 rounded-lg bg-white dark:bg-obsidian-800">
+            <option value="actionable">Action Required (Gaps, Partial, Unanswered)</option>
+            <option value="gap">Gaps Only</option>
+            <option value="partial">Partial Only</option>
+            <option value="unanswered">Unanswered Only</option>
+            <option value="all">All Applicable Controls</option>
+          </select>
+          <span id="rmCountBadge" class="text-xs font-mono text-slate-500 dark:text-slate-400 ml-auto">0 items</span>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-obsidian-700">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-obsidian-800 border-b border-slate-200 dark:border-obsidian-700 text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold">Priority / Tier</th>
+                <th class="py-3 px-3 font-bold">Clause</th>
+                <th class="py-3 px-3 font-bold">Control &amp; Required Action</th>
+                <th class="py-3 px-3 font-bold">Status</th>
+                <th class="py-3 px-3 font-bold">Owner / Target Date</th>
+              </tr>
+            </thead>
+            <tbody id="roadmapTableBody" class="divide-y divide-slate-100 dark:divide-obsidian-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 mt-10 py-5 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+      <p class="max-w-4xl leading-relaxed">
+        <strong class="text-slate-700 dark:text-slate-300">DPDPShield — Statutory Disclaimer:</strong> Mapped to the Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (G.S.R. 846(E), notified 13/14 November 2025; phased enforcement through 13 May 2027). Designed for internal readiness benchmarking and operational governance — not formal legal advice. Consult qualified Indian privacy counsel for legal opinions and regulatory filings.
+      </p>
+      <div class="flex items-center gap-2 shrink-0 font-mono text-slate-600 dark:text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Client-Side · Zero Telemetry
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-obsidian-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-obsidian-700 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE STATUTORY CONTROL FRAMEWORK (DPDP Act 2023 + Rules 2025)
+    // =========================================================================
+    const DOMAINS = [
+      { id: 'governance', name: 'Governance, Scope & Vendor DPAs', short: 'Governance & DPAs', icon: 'landmark', phase: 'Phase 3 (13 May 2027)', penaltyTier: 50 },
+      { id: 'notice_consent', name: 'Notice, Consent & Legitimate Uses', short: 'Notice & Consent', icon: 'file-signature', phase: 'Phase 3 (13 May 2027)', penaltyTier: 50 },
+      { id: 'security', name: 'Reasonable Security Safeguards', short: 'Security Safeguards', icon: 'shield', phase: 'Phase 3 (13 May 2027)', penaltyTier: 250 },
+      { id: 'breach', name: 'Personal Data Breach Response', short: 'Breach Response', icon: 'siren', phase: 'Phase 3 (13 May 2027)', penaltyTier: 200 },
+      { id: 'retention', name: 'Accuracy, Retention & Erasure', short: 'Retention & Erasure', icon: 'database-zap', phase: 'Phase 3 (13 May 2027)', penaltyTier: 50 },
+      { id: 'rights', name: 'Data Principal Rights & Grievances', short: 'Principal Rights', icon: 'user-check', phase: 'Phase 3 (13 May 2027)', penaltyTier: 50 },
+      { id: 'children', name: "Children's & PwD Data Protection", short: "Children's Data", icon: 'baby', phase: 'Phase 3 (13 May 2027)', penaltyTier: 200 },
+      { id: 'sdf', name: 'Significant Data Fiduciary (SDF)', short: 'SDF Duties', icon: 'scale', phase: 'Phase 3 (13 May 2027)', penaltyTier: 150 },
+      { id: 'consent_mgr', name: 'Consent Manager Compliance', short: 'Consent Manager', icon: 'plug-zap', phase: 'Phase 2 (IN FORCE)', penaltyTier: 50 },
+      { id: 'crossborder', name: 'Cross-Border & AI Governance', short: 'Cross-Border & AI', icon: 'globe', phase: 'Phase 3 (13 May 2027)', penaltyTier: 50 }
+    ];
+
+    const CONTROLS = [
+      // Governance & DPAs
+      {
+        id: 'GOV-01', domain: 'governance', weight: 2, penaltyTier: 50, ref: 's.3, s.4',
+        title: 'Maintain Record of Processing Activities (RoPA) & Data Map',
+        desc: 'Inventory all digital personal data processed in India (or outside India when offering goods/services in India), capturing source, purpose, legal basis, storage region, vendor sharing, and retention.',
+        action: 'Build an approved RoPA covering product apps, CRM, HR, payroll, analytics, and backups.',
+        evidence: 'Up-to-date RoPA spreadsheet/privacy tool export signed off by legal & engineering leads.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+      {
+        id: 'GOV-02', domain: 'governance', weight: 2, penaltyTier: 50, ref: 's.8(9); Rule 9',
+        title: 'Publish Business Contact of Designated Officer / DPO',
+        desc: 'Prominently display business contact details of a designated person (or Data Protection Officer for SDFs) able to answer Data Principal queries on personal data processing.',
+        action: 'Publish reachable title, email address, and grievance link in the privacy notice, website footer, and app settings.',
+        evidence: 'Live URL/screenshot of website footer & mobile app showing contact details.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'GOV-03', domain: 'governance', weight: 3, penaltyTier: 50, ref: 's.8(2); Rule 6',
+        title: 'Execute Valid Written Contracts (DPAs) with All Data Processors',
+        desc: 'Engage Data Processors (cloud, CRM, payroll, email, analytics) only under valid contracts incorporating security safeguards, breach-reporting, erasure, and audit clauses.',
+        action: 'Audit vendor inventory and execute DPDP-aligned Data Processing Agreements with all active processors.',
+        evidence: 'Executed DPAs/addenda repository with renewal dates and processor security obligations.',
+        roles: ['fiduciary', 'sdf'], requireFlag: 'processors'
+      },
+      {
+        id: 'GOV-04', domain: 'governance', weight: 2, penaltyTier: 50, ref: 's.8(1)',
+        title: 'Board-Level Privacy Charter & Staff Awareness Training',
+        desc: 'Data Fiduciary remains accountable for compliance regardless of third-party agreements. Operational teams must understand DPDP obligations.',
+        action: 'Appoint an internal privacy committee/owner and deliver mandatory annual DPDP training for engineering, product, HR, and support.',
+        evidence: 'Approved privacy charter/policy & employee training completion logs.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+
+      // Notice, Consent & Legitimate Uses
+      {
+        id: 'NOT-01', domain: 'notice_consent', weight: 3, penaltyTier: 50, ref: 's.5(1); Rule 3',
+        title: 'Standalone Plain-Language Itemized Privacy Notice',
+        desc: 'Provide an independent notice (not buried in Terms & Conditions) with an itemised list of personal data, specific purposes, goods/services enabled, and links for withdrawal and DPB complaints.',
+        action: 'Replace generic privacy policies on consent forms with standalone, itemized notices.',
+        evidence: 'Approved UI mockups/live screenshots of standalone Rule 3 consent notices.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'NOT-02', domain: 'notice_consent', weight: 2, penaltyTier: 50, ref: 's.5(3)',
+        title: 'Multilingual Notice Access (Eighth Schedule Languages)',
+        desc: 'Give Data Principals the option to view privacy notices and consent requests in English and any language listed in the Eighth Schedule to the Constitution.',
+        action: 'Add a language selector supporting key Indian regional languages across web/mobile notice screens.',
+        evidence: 'Translated notice inventory and live app screenshot showing language switcher.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'NOT-03', domain: 'notice_consent', weight: 2, penaltyTier: 50, ref: 's.5(2)',
+        title: 'Fresh Notice for Pre-Commencement Legacy Consents',
+        desc: 'Where personal data was collected before commencement based on prior consent, issue a fresh DPDP-compliant notice as soon as reasonably practicable.',
+        action: 'Segment legacy user/customer databases and schedule automated notice delivery with withdrawal options.',
+        evidence: 'Legacy notice campaign plan, template email/SMS, and delivery tracking report.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'CON-01', domain: 'notice_consent', weight: 3, penaltyTier: 50, ref: 's.6(1)–(4)',
+        title: 'Free, Specific, Informed & Unbundled Affirmative Consent',
+        desc: 'Consent must be unambiguous, given via clear affirmative action (no pre-ticked boxes, no dark patterns, no bundling unrelated purposes) and limited to necessary data.',
+        action: 'Audit signup, checkout, and marketing flows; remove pre-checked boxes and split unrelated purposes into separate toggles.',
+        evidence: 'UX dark-pattern audit checklist and timestamped consent ledger schema.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'CON-02', domain: 'notice_consent', weight: 3, penaltyTier: 50, ref: 's.6(4)–(6)',
+        title: 'Easy Consent Withdrawal & Downstream Propagation',
+        desc: 'Withdrawing consent must be as easy as giving it. Upon withdrawal, cease processing and instruct processors to stop within a reasonable time unless legally required.',
+        action: 'Build a self-service consent preference center wired to downstream erasure/suppression APIs.',
+        evidence: 'Working preference-center URL and automated webhook/ticket logs showing processor notification.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'CON-03', domain: 'notice_consent', weight: 2, penaltyTier: 50, ref: 's.7',
+        title: 'Document Valid "Certain Legitimate Uses" Basis',
+        desc: 'When processing without consent under s.7 (e.g., voluntary provision, employment purposes, medical emergency, legal compliance), document the exact sub-clause relied upon.',
+        action: 'Tag every non-consent processing flow in your RoPA with its specific s.7(a)–(i) justification.',
+        evidence: 'Lawful-basis mapping sheet reviewed by legal counsel.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'CON-04', domain: 'notice_consent', weight: 1, penaltyTier: 50, ref: 's.6(7)–(9)',
+        title: 'Consent Manager Interoperability API Readiness',
+        desc: 'Prepare systems to honour consent, review, and withdrawal requests routed through registered Consent Managers.',
+        action: 'Design API endpoints capable of verifying and syncing Consent Manager revocation artefacts.',
+        evidence: 'API integration spec or sandbox test logs with a registered Consent Manager.',
+        roles: ['fiduciary', 'sdf'], requireFlag: 'consentMgrUse'
+      },
+
+      // Reasonable Security Safeguards (₹250 Cr Tier!)
+      {
+        id: 'SEC-01', domain: 'security', weight: 4, penaltyTier: 250, ref: 's.8(5); Rule 6(1)(a)',
+        title: 'Encryption, Obfuscation, Masking or Tokenisation',
+        desc: 'Protect personal data using technical safeguards including encryption (in transit & at rest), obfuscation, masking, or virtual tokenisation.',
+        action: 'Enforce TLS 1.2+/1.3, AES-256 at rest, KMS key rotation, and PII masking in non-production environments.',
+        evidence: 'Cloud encryption configuration export, KMS policy, and masking verification check.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+      {
+        id: 'SEC-02', domain: 'security', weight: 4, penaltyTier: 250, ref: 's.8(5); Rule 6(1)(b)',
+        title: 'Strict Access Controls (Least Privilege, RBAC & MFA)',
+        desc: 'Control access to computer resources used by the Data Fiduciary or its Data Processors using role-based access and strong authentication.',
+        action: 'Mandate SSO + hardware/app MFA on prod/cloud/admin portals and run quarterly access recertifications.',
+        evidence: 'MFA enforcement report, RBAC matrix, and latest quarterly access review sign-off.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+      {
+        id: 'SEC-03', domain: 'security', weight: 4, penaltyTier: 250, ref: 's.8(5); Rule 6(1)(c)',
+        title: 'Visibility, Logging, Continuous Monitoring & Alerts',
+        desc: 'Maintain logs, continuous monitoring, and periodic reviews to detect unauthorised access, investigate incidents, and prevent recurrence.',
+        action: 'Centralise app, DB, and cloud audit logs into a SIEM/monitoring tool with anomaly alerts for bulk exports.',
+        evidence: 'SIEM dashboard screenshot, alert rules list, and incident triage log.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+      {
+        id: 'SEC-04', domain: 'security', weight: 3, penaltyTier: 250, ref: 's.8(5); Rule 6(1)(d)',
+        title: 'Encrypted Backups & Tested Continuity / DR Plan',
+        desc: 'Maintain appropriate data backups and continuity measures to preserve availability and integrity during loss, corruption, or ransomware events.',
+        action: 'Enable automated encrypted backups with isolated immutable copies and run semi-annual restoration drills.',
+        evidence: 'Backup configuration export and latest DR restoration drill report with RTO/RPO metrics.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+      {
+        id: 'SEC-05', domain: 'security', weight: 4, penaltyTier: 250, ref: 's.8(5); Rule 6(1)(e)',
+        title: 'Minimum 1-Year Retention of Logs & Personal Data',
+        desc: 'Retain access logs and relevant personal data for at least one year (unless longer retention is required by law) to support breach detection and investigation.',
+        action: 'Set immutable log lifecycle retention to ≥365 days across cloud, database, API gateway, and identity systems.',
+        evidence: 'Storage lifecycle policy screenshot confirming ≥365-day immutable retention.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+      {
+        id: 'SEC-06', domain: 'security', weight: 3, penaltyTier: 250, ref: 's.8(5); Rule 6(1)(f)–(g)',
+        title: 'Processor Security Flow-Down & Organisational Safeguards',
+        desc: 'Embed equivalent reasonable security safeguards in Data Processor contracts and implement organisational controls to verify enforcement.',
+        action: 'Collect annual SOC 2 / ISO 27001 reports from critical vendors and enforce security SLAs in contracts.',
+        evidence: 'Vendor security posture tracker and copies of latest ISO/SOC 2 attestations.',
+        roles: ['fiduciary', 'sdf', 'processor']
+      },
+      {
+        id: 'SEC-07', domain: 'security', weight: 3, penaltyTier: 250, ref: 's.8(5); Rule 6',
+        title: 'Periodic VAPT & Vulnerability Management',
+        desc: 'Regularly identify and patch application, API, and cloud vulnerabilities to proactively prevent personal data breaches.',
+        action: 'Conduct annual third-party VAPT and automated CI/CD dependency/secret scanning with SLA-bound remediation.',
+        evidence: 'Latest VAPT executive summary and closed critical/high finding tickets.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+
+      // Personal Data Breach Response (₹200 Cr Tier!)
+      {
+        id: 'BR-01', domain: 'breach', weight: 4, penaltyTier: 200, ref: 's.8(6); Rule 7(1)',
+        title: 'Without-Delay Intimation to Affected Data Principals',
+        desc: 'Notify every affected individual without delay in concise, clear language covering breach nature/extent, likely consequences, mitigation steps, safety advice, and contact info.',
+        action: 'Pre-approve plain-language email/SMS/in-app breach templates and verify bulk notification capability.',
+        evidence: 'Approved Rule 7(1) user breach notice template & comms distribution list.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'BR-02', domain: 'breach', weight: 4, penaltyTier: 200, ref: 's.8(6); Rule 7(2)',
+        title: 'Initial & 72-Hour Detailed Report to Data Protection Board',
+        desc: 'Deliver an initial breach intimation to the DPB without delay upon awareness, and a detailed update within 72 hours (or longer if permitted by the Board on written request).',
+        action: 'Create a 72-hour DPB reporting SOP capturing root cause, affected count, timeline, mitigation, and findings on person responsible.',
+        evidence: 'Signed Breach Response SOP containing 72-hour DPB reporting checklist.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'BR-03', domain: 'breach', weight: 2, penaltyTier: 200, ref: 'CERT-In 2022 + Rule 7',
+        title: 'Dual-Track Incident Playbook (CERT-In 6-Hr + DPDP 72-Hr)',
+        desc: 'Synchronise CERT-In\'s mandatory 6-hour cyber incident reporting deadline with DPDP Board and Data Principal notifications.',
+        action: 'Run an annual cross-functional tabletop drill testing escalation from SecOps to CISO, Legal, and DPO.',
+        evidence: 'Latest incident tabletop drill report and escalation contact tree.',
+        roles: ['fiduciary', 'sdf', 'processor', 'consent_manager']
+      },
+
+      // Accuracy, Retention & Erasure
+      {
+        id: 'RET-01', domain: 'retention', weight: 2, penaltyTier: 50, ref: 's.8(3)',
+        title: 'Data Accuracy, Completeness & Consistency Controls',
+        desc: 'Ensure personal data is complete, accurate, and consistent when used for decisions affecting a Data Principal or disclosed to another Fiduciary.',
+        action: 'Implement schema validation, verification prompts, and periodic data-quality audits on decisioning systems.',
+        evidence: 'Data validation specification or profile verification UI screenshot.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'RET-02', domain: 'retention', weight: 3, penaltyTier: 50, ref: 's.8(7)–(8); Rule 8',
+        title: 'Automated Erasure Schedule & Legal Hold Exceptions',
+        desc: 'Erase personal data (and direct processors to erase) once consent is withdrawn or the specified purpose is served, unless retention is mandated by law.',
+        action: 'Map statutory Indian retention periods (IT Act, GST, labour laws) and automate data purge jobs.',
+        evidence: 'Approved Data Retention Schedule & automated deletion job logs.',
+        roles: ['fiduciary', 'sdf', 'processor']
+      },
+      {
+        id: 'RET-03', domain: 'retention', weight: 3, penaltyTier: 50, ref: 'Rule 8(2) & 3rd Sch.',
+        title: '3-Year Inactivity Erasure & 48-Hour Prior Notice',
+        desc: 'Qualifying e-commerce (≥2 Cr users), social media (≥2 Cr users), and online gaming (≥50 L users) platforms must erase inactive user data after 3 years with 48-hour advance notice.',
+        action: 'Track last user interaction timestamps, send 48-hour warning notices, and execute automated erasure unless the user logs in.',
+        evidence: 'Inactive-user purge architecture doc and sample 48-hour warning template.',
+        roles: ['fiduciary', 'sdf'], requireFlag: 'thirdSchedule'
+      },
+
+      // Data Principal Rights & Grievances
+      {
+        id: 'RTS-01', domain: 'rights', weight: 3, penaltyTier: 50, ref: 's.11',
+        title: 'Right to Access Information & Sharing Summary (DSAR)',
+        desc: 'Enable Data Principals to request a summary of their personal data, processing activities, and identities of Fiduciaries/Processors with whom it is shared.',
+        action: 'Deploy an identity-verified DSAR portal/workflow that compiles structured user data exports.',
+        evidence: 'Working DSAR intake form/SOP and sample redacted data-export template.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'RTS-02', domain: 'rights', weight: 3, penaltyTier: 50, ref: 's.12',
+        title: 'Right to Correction, Completion, Updating & Erasure',
+        desc: 'Provide an accessible process to correct inaccurate/misleading data, update records, and erase unnecessary personal data across internal systems and processors.',
+        action: 'Enable self-service profile editing and deletion workflows synced to downstream databases/vendors.',
+        evidence: 'Account settings screenshot and processor deletion-propagation test log.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'RTS-03', domain: 'rights', weight: 3, penaltyTier: 50, ref: 's.13; Rule 14',
+        title: 'Grievance Redressal Portal (≤90-Day Statutory SLA)',
+        desc: 'Establish an effective grievance redressal mechanism and respond to Data Principal grievances within the prescribed maximum of 90 days.',
+        action: 'Configure a ticketed privacy grievance workflow with SLA alerts well below 90 days and DPB escalation disclosure.',
+        evidence: 'Published grievance portal link, SLA tracker screenshot, and escalation matrix.',
+        roles: ['fiduciary', 'sdf']
+      },
+      {
+        id: 'RTS-04', domain: 'rights', weight: 2, penaltyTier: 50, ref: 's.14',
+        title: 'Right to Nominate in Event of Death or Incapacity',
+        desc: 'Allow Data Principals to nominate another individual to exercise their statutory rights upon death or incapacity.',
+        action: 'Add a nominee capture field in account settings or document a verified support-led nomination workflow.',
+        evidence: 'Nomination UI screen or approved operational SOP for verifying nominees.',
+        roles: ['fiduciary', 'sdf']
+      },
+
+      // Children's Data (₹200 Cr Tier!)
+      {
+        id: 'CHD-01', domain: 'children', weight: 4, penaltyTier: 200, ref: 's.9(1); Rule 10',
+        title: 'Verifiable Parental / Lawful Guardian Consent',
+        desc: 'Verify that the person consenting for a child (<18) or person with disability with a lawful guardian is an identifiable adult before processing data.',
+        action: 'Implement age-gating and verifiable adult identity checks (e.g., government/DigiLocker-equivalent token) before creating minor accounts.',
+        evidence: 'Age-gate flow screenshots and parental verification architecture doc.',
+        roles: ['fiduciary', 'sdf'], requireFlag: 'children'
+      },
+      {
+        id: 'CHD-02', domain: 'children', weight: 4, penaltyTier: 200, ref: 's.9(2)–(3); 4th Sch.',
+        title: 'No Detrimental Processing, Tracking or Targeted Ads',
+        desc: 'Prohibit processing likely to cause detrimental effect on a child\'s well-being, and ban tracking, behavioural monitoring, or targeted advertising aimed at children.',
+        action: 'Strip ad-tech pixels, analytics profiling, and personalised ad SDKs on minor accounts (unless exempted under 4th Schedule).',
+        evidence: 'SDK/tracker audit confirming ad/behavioural monitoring is blocked for <18 accounts.',
+        roles: ['fiduciary', 'sdf'], requireFlag: 'children'
+      },
+
+      // Significant Data Fiduciary (₹150 Cr Tier!)
+      {
+        id: 'SDF-01', domain: 'sdf', weight: 4, penaltyTier: 150, ref: 's.10(2)(a)',
+        title: 'Appoint India-Based Data Protection Officer (DPO)',
+        desc: 'Designate an individual DPO residing in India who represents the SDF, reports directly to the Board of Directors, and serves as the grievance contact point.',
+        action: 'Pass a Board resolution appointing an India-based DPO and publish contact info prominently.',
+        evidence: 'Signed Board resolution and published DPO contact page.',
+        roles: ['sdf']
+      },
+      {
+        id: 'SDF-02', domain: 'sdf', weight: 4, penaltyTier: 150, ref: 's.10(2)(b); Rule 13',
+        title: 'Appoint Independent Data Auditor & Annual Audit',
+        desc: 'Engage an Independent Data Auditor to evaluate DPDP compliance once every 12 months and submit observations to the Data Protection Board as prescribed.',
+        action: 'Engage an accredited external privacy auditor and lock in an annual 12-month audit cycle.',
+        evidence: 'Signed auditor engagement letter and annual audit calendar/report.',
+        roles: ['sdf']
+      },
+      {
+        id: 'SDF-03', domain: 'sdf', weight: 4, penaltyTier: 150, ref: 's.10(2)(c)(i); Rule 13',
+        title: 'Periodic Data Protection Impact Assessment (Annual DPIA)',
+        desc: 'Conduct an annual DPIA assessing rights of Data Principals, high-risk processing, risk severity, and technical/organisational mitigation controls.',
+        action: 'Standardise a DPIA methodology and execute assessments for all high-volume/sensitive product lines.',
+        evidence: 'Completed DPIA report signed off by the DPO within the last 12 months.',
+        roles: ['sdf']
+      },
+      {
+        id: 'SDF-04', domain: 'sdf', weight: 3, penaltyTier: 150, ref: 'Rule 13(3)–(4)',
+        title: 'Algorithmic Due Diligence & Selective Localisation Readiness',
+        desc: 'Verify algorithmic software does not pose risk to Data Principal rights, and ensure systems can enforce Central Government localisation directives on restricted data categories.',
+        action: 'Maintain an AI/algorithm risk register and architect region-pinned storage for regulated Indian datasets.',
+        evidence: 'Algorithmic fairness/privacy review notes & cloud region pinning diagram.',
+        roles: ['sdf']
+      },
+
+      // Consent Manager (Phase 2 — IN FORCE since 13 Nov 2026!)
+      {
+        id: 'CM-01', domain: 'consent_mgr', weight: 4, penaltyTier: 50, ref: 's.6(9); Rule 4; 1st Sch.',
+        title: 'India Incorporation, ₹2 Cr Net Worth & Interoperable Platform',
+        desc: 'A Consent Manager must be a company incorporated in India with sound financial capacity (≥₹2 crore minimum net worth) and certified interoperable architecture.',
+        action: 'Prepare Certificate of Incorporation, audited net-worth certificate, and independent platform certification.',
+        evidence: 'MCA incorporation doc, CA-certified net worth statement, and tech audit certificate.',
+        roles: ['consent_manager']
+      },
+      {
+        id: 'CM-02', domain: 'consent_mgr', weight: 4, penaltyTier: 50, ref: 'Rule 4; 1st Schedule',
+        title: '7-Year Consent Ledger Retention & Blind-Sharing Controls',
+        desc: 'Retain records of consents, notices, and data sharing for at least 7 years, keep shared personal data unreadable to the Consent Manager, and prohibit conflicts of interest.',
+        action: 'Implement end-to-end encrypted blind routing, 7-year archival, no sub-contracting clauses, and conflict-of-interest declarations.',
+        evidence: '7-year retention policy, encryption design doc, and director independence declarations.',
+        roles: ['consent_manager']
+      },
+
+      // Cross-Border & AI Governance
+      {
+        id: 'XB-01', domain: 'crossborder', weight: 2, penaltyTier: 50, ref: 's.16; Rule 15',
+        title: 'Cross-Border Transfer Registry & Restriction Watch',
+        desc: 'Transfers outside India are allowed except to Central Government restricted countries/territories, and remain subject to stricter sectoral laws (e.g., RBI, IRDAI, SEBI).',
+        action: 'Map all overseas sub-processors/cloud regions and monitor MeitY notifications for restricted jurisdictions.',
+        evidence: 'Cross-border data-flow register & sectoral localisation compliance matrix.',
+        roles: ['fiduciary', 'sdf', 'processor'], requireFlag: 'crossBorder'
+      },
+      {
+        id: 'AI-01', domain: 'crossborder', weight: 2, penaltyTier: 50, ref: 's.6, s.8(5) (Best Practice)',
+        title: 'AI / LLM Training & Prompt Data Leakage Controls',
+        desc: 'Ensure customer personal data is not inadvertently sent to external foundation models for training without explicit consent or DPA zero-retention protections.',
+        action: 'Enforce enterprise zero-data-retention APIs, PII redaction gateways, and AI usage policies across teams.',
+        evidence: 'AI governance policy & enterprise LLM vendor DPA confirming no training on customer data.',
+        roles: ['fiduciary', 'sdf', 'processor'], requireFlag: 'ai'
+      }
+    ];
+
+    const PENALTY_TIERS = [
+      { tier: 250, label: 'Security Safeguards', ref: 's.8(5) · Schedule Item 1', max: 'Up to ₹250 Cr' },
+      { tier: 200, label: "Breach & Children's Data", ref: 's.8(6), s.9 · Items 2–3', max: 'Up to ₹200 Cr' },
+      { tier: 150, label: 'SDF Additional Duties', ref: 's.10 · Schedule Item 4', max: 'Up to ₹150 Cr' },
+      { tier: 50,  label: 'Other Act / Rules Defaults', ref: 'Schedule Item 7', max: 'Up to ₹50 Cr' }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'dpdpshield_v2_state';
+    const TODAY = new Date().toISOString().split('T')[0];
+
+    function defaultState() {
+      return {
+        dark: false,
+        activeTab: 'overview',
+        activeDomain: 'governance',
+        rapidMode: false,
+        profile: {
+          orgName: '',
+          sector: 'SaaS / Technology',
+          assessorName: '',
+          assessmentDate: TODAY,
+          role: 'fiduciary',
+          children: false,
+          thirdSchedule: false,
+          crossBorder: true,
+          consentMgrUse: false,
+          processors: true,
+          ai: true
+        },
+        responses: {} // id: { status, note, owner, dueDate, evidenceOpen }
+      };
+    }
+
+    let state = loadState();
+    let barChart = null;
+    let donutChart = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return Object.assign(defaultState(), p, {
+            profile: Object.assign(defaultState().profile, p.profile || {}),
+            responses: p.responses || {}
+          });
+        }
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const ind = document.getElementById('saveIndicator');
+        if (ind) {
+          ind.classList.remove('opacity-50');
+          ind.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Saved';
+        }
+      } catch (e) {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // 3. APPLICABILITY & SCORING ENGINE
+    // =========================================================================
+    function isApplicable(ctrl) {
+      const p = state.profile;
+      if (!ctrl.roles.includes(p.role)) return false;
+      if (ctrl.requireFlag === 'children' && !p.children) return false;
+      if (ctrl.requireFlag === 'thirdSchedule' && !p.thirdSchedule) return false;
+      if (ctrl.requireFlag === 'crossBorder' && !p.crossBorder) return false;
+      if (ctrl.requireFlag === 'consentMgrUse' && !p.consentMgrUse) return false;
+      if (ctrl.requireFlag === 'processors' && !p.processors) return false;
+      if (ctrl.requireFlag === 'ai' && !p.ai) return false;
+      return true;
+    }
+
+    function getApplicableControls() { return CONTROLS.filter(isApplicable); }
+    function getApplicableDomains() {
+      return DOMAINS.filter(d => CONTROLS.some(c => c.domain === d.id && isApplicable(c)));
+    }
+    function getResp(id) {
+      if (!state.responses[id]) state.responses[id] = { status: '', note: '', owner: '', dueDate: '' };
+      return state.responses[id];
+    }
+
+    function computeMetrics() {
+      const app = getApplicableControls();
+      let totalW = 0, earnedW = 0, assessed = 0, effectiveTotal = 0;
+      let implemented = 0, partial = 0, gap = 0, unanswered = 0;
+      let highestRiskTier = 0;
+      const tierStats = { 250: { g:0, p:0, u:0 }, 200: { g:0, p:0, u:0 }, 150: { g:0, p:0, u:0 }, 50: { g:0, p:0, u:0 } };
+
+      app.forEach(c => {
+        const r = getResp(c.id);
+        if (r.status === 'na') return;
+        effectiveTotal++;
+        totalW += c.weight;
+        if (r.status === 'implemented') { earnedW += c.weight; assessed++; implemented++; }
+        else if (r.status === 'partial') { earnedW += c.weight * 0.5; assessed++; partial++; tierStats[c.penaltyTier].p++; highestRiskTier = Math.max(highestRiskTier, c.penaltyTier); }
+        else if (r.status === 'gap') { assessed++; gap++; tierStats[c.penaltyTier].g++; highestRiskTier = Math.max(highestRiskTier, c.penaltyTier); }
+        else { unanswered++; tierStats[c.penaltyTier].u++; }
+      });
+
+      const score = totalW > 0 ? Math.round((earnedW / totalW) * 100) : 0;
+      const completion = effectiveTotal > 0 ? Math.round((assessed / effectiveTotal) * 100) : 0;
+
+      let band = { label: 'Critical Gap', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' };
+      if (score >= 85) band = { label: 'Board-Ready', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' };
+      else if (score >= 65) band = { label: 'Developing', cls: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' };
+      else if (score >= 40) band = { label: 'At Risk', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' };
+
+      const domainScores = getApplicableDomains().map(d => {
+        const dc = app.filter(c => c.domain === d.id && getResp(c.id).status !== 'na');
+        let dw = 0, de = 0, da = 0;
+        dc.forEach(c => {
+          const s = getResp(c.id).status;
+          dw += c.weight;
+          if (s === 'implemented') { de += c.weight; da++; }
+          else if (s === 'partial') { de += c.weight * 0.5; da++; }
+          else if (s === 'gap') da++;
+        });
+        return { id: d.id, name: d.name, short: d.short, score: dw > 0 ? Math.round((de / dw) * 100) : 0, assessed: da, total: dc.length };
+      });
+
+      return { score, completion, assessed, effectiveTotal, implemented, partial, gap, unanswered, highestRiskTier, tierStats, band, domainScores };
+    }
+
+    function getDaysLeft() {
+      const target = new Date('2027-05-13T00:00:00+05:30');
+      const diff = Math.ceil((target - new Date()) / 86400000);
+      return diff > 0 ? diff : 0;
+    }
+
+    // =========================================================================
+    // 4. THEME, NAV & HEADER UPDATES
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', !!state.dark);
+    }
+
+    function updateChrome() {
+      const m = computeMetrics();
+      const days = getDaysLeft();
+      document.getElementById('navScore').textContent = `${m.score}%`;
+      document.getElementById('stripCountdown').textContent = days > 0 ? `${days} days left` : 'IN FORCE';
+      document.getElementById('stripProgress').textContent = `${m.assessed}/${m.effectiveTotal} assessed`;
+      document.getElementById('overviewDaysLeft').textContent = days;
+      document.getElementById('statTotalControls').textContent = CONTROLS.length;
+      const b3 = document.getElementById('overviewPhase3Badge');
+      if (b3) b3.textContent = days > 0 ? `${days} DAYS LEFT` : 'IN FORCE';
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      ['overview', 'profile', 'audit', 'dashboard', 'roadmap'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${active ? 'bg-white dark:bg-obsidian-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`;
+      });
+      document.querySelectorAll('.nav-tab-mobile').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 ${active ? 'bg-accent-50 dark:bg-blue-950/60 text-accent-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'}`;
+      });
+      document.getElementById('mobileNav').classList.add('hidden');
+      if (tab === 'profile') syncProfileUI();
+      if (tab === 'audit') renderAudit();
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'roadmap') renderRoadmap();
+      updateChrome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. PROFILE UI
+    // =========================================================================
+    function syncProfileUI() {
+      const p = state.profile;
+      document.getElementById('orgName').value = p.orgName || '';
+      document.getElementById('sector').value = p.sector || 'SaaS / Technology';
+      document.getElementById('assessorName').value = p.assessorName || '';
+      document.getElementById('assessmentDate').value = p.assessmentDate || TODAY;
+      document.querySelectorAll('input[name="role"]').forEach(r => r.checked = (r.value === p.role));
+      ['Children', 'ThirdSchedule', 'CrossBorder', 'ConsentManagerUse', 'Processors', 'Ai'].forEach(k => {
+        const map = { Children: 'children', ThirdSchedule: 'thirdSchedule', CrossBorder: 'crossBorder', ConsentManagerUse: 'consentMgrUse', Processors: 'processors', Ai: 'ai' };
+        document.getElementById(`flag${k}`).checked = !!p[map[k]];
+      });
+      const domains = getApplicableDomains();
+      const ctrls = getApplicableControls();
+      const roleLabels = { fiduciary: 'Data Fiduciary', sdf: 'Significant Data Fiduciary (SDF)', processor: 'Data Processor', consent_manager: 'Consent Manager' };
+      document.getElementById('applicabilitySummary').innerHTML = `
+        Active scope for <strong>${esc(roleLabels[p.role] || 'Data Fiduciary')}</strong>:
+        <strong class="text-accent-600 dark:text-blue-400 font-mono">${domains.length}</strong> domains ·
+        <strong class="text-accent-600 dark:text-blue-400 font-mono">${ctrls.length}</strong> statutory controls activated.
+      `;
+    }
+
+    // =========================================================================
+    // 6. FULL AUDIT UI
+    // =========================================================================
+    function renderAudit() {
+      const domains = getApplicableDomains();
+      if (!domains.some(d => d.id === state.activeDomain)) state.activeDomain = domains[0]?.id || 'governance';
+      const m = computeMetrics();
+      document.getElementById('auditProgressLabel').textContent = `${m.assessed}/${m.effectiveTotal} (${m.completion}%)`;
+      document.getElementById('auditProgressBar').style.width = `${m.completion}%`;
+      document.getElementById('rapidModeLabel').textContent = state.rapidMode ? 'Rapid Mode' : 'Full Mode';
+
+      const q = (document.getElementById('searchControls').value || '').trim().toLowerCase();
+      const sf = document.getElementById('filterAuditStatus').value;
+
+      // Sidebar
+      const sb = document.getElementById('domainSidebar');
+      sb.innerHTML = domains.map(d => {
+        const ds = m.domainScores.find(x => x.id === d.id) || { score: 0, assessed: 0, total: 0 };
+        const active = !q && sf === 'all' && state.activeDomain === d.id;
+        const barColor = ds.score >= 85 ? 'bg-emerald-500' : ds.score >= 65 ? 'bg-blue-500' : ds.score >= 40 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <button type="button" data-dom="${d.id}" class="dom-btn w-full text-left px-3 py-2.5 rounded-xl transition-all ${active ? 'bg-obsidian-900 dark:bg-accent-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="${d.icon}" class="w-4 h-4 shrink-0"></i>
+                <span class="text-xs font-semibold truncate">${esc(d.short)}</span>
+              </div>
+              <span class="text-[11px] font-mono font-bold">${ds.score}%</span>
+            </div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <div class="flex-1 h-1 rounded-full ${active ? 'bg-white/25' : 'bg-slate-200 dark:bg-obsidian-700'} overflow-hidden">
+                <div class="h-full ${active ? 'bg-emerald-300' : barColor}" style="width:${ds.score}%"></div>
+              </div>
+              <span class="text-[10px] font-mono ${active ? 'text-slate-200' : 'text-slate-400'}">${ds.assessed}/${ds.total}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      sb.querySelectorAll('.dom-btn').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('searchControls').value = '';
+        document.getElementById('filterAuditStatus').value = 'all';
+        state.activeDomain = b.dataset.dom;
+        saveState();
+        renderAudit();
+      }));
+
+      // Controls Filter
+      let list = getApplicableControls();
+      if (q || sf !== 'all') {
+        list = list.filter(c => {
+          const r = getResp(c.id);
+          const matchQ = !q || `${c.id} ${c.title} ${c.desc} ${c.ref} ${c.action} ${c.evidence}`.toLowerCase().includes(q);
+          const matchS = sf === 'all' || (sf === 'unanswered' ? !r.status : r.status === sf);
+          return matchQ && matchS;
+        });
+      } else {
+        list = list.filter(c => c.domain === state.activeDomain);
+      }
+
+      const container = document.getElementById('controlsList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 p-10 text-center">
+          <p class="text-sm font-bold text-slate-700 dark:text-slate-200">No controls match your filter.</p>
+          <p class="text-xs text-slate-500 mt-1">Clear search or switch status filter back to All Statuses.</p>
+        </div>`;
+        return;
+      }
+
+      const curDom = domains.find(d => d.id === state.activeDomain);
+      const headerHtml = (!q && sf === 'all' && curDom) ? `
+        <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${esc(curDom.name)}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${esc(curDom.phase)} · Penalty ceiling: <strong class="text-slate-800 dark:text-slate-200">Up to ₹${curDom.penaltyTier} Crore</strong></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-bulk="implemented" class="bulk-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">Mark All Implemented</button>
+            <button type="button" data-bulk="" class="bulk-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-obsidian-600 bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100">Clear Domain</button>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = headerHtml + list.map(c => {
+        const r = getResp(c.id);
+        const tierCls = c.penaltyTier >= 200
+          ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
+          : c.penaltyTier === 150
+            ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
+            : 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800';
+        const showExtras = !state.rapidMode;
+
+        return `
+          <article class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-soft p-4 sm:p-5 space-y-3 transition-colors">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-mono font-bold text-slate-400">${c.id}</span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-obsidian-900 dark:bg-obsidian-700 text-white">${esc(c.ref)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${tierCls}">₹${c.penaltyTier} Cr Tier</span>
+                <span class="text-[11px] font-mono text-slate-400 ml-auto">Weight ${c.weight}x</span>
+              </div>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${esc(c.title)}</h4>
+              <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">${esc(c.desc)}</p>
+            </div>
+
+            <!-- Status Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+              ${[
+                { v: 'implemented', l: 'Implemented', i: 'check', on: 'bg-emerald-600 border-emerald-600 text-white shadow-sm' },
+                { v: 'partial', l: 'Partial', i: 'clock', on: 'bg-amber-500 border-amber-500 text-white shadow-sm' },
+                { v: 'gap', l: 'Gap', i: 'x-circle', on: 'bg-rose-600 border-rose-600 text-white shadow-sm' },
+                { v: 'na', l: 'N/A', i: 'minus', on: 'bg-slate-600 border-slate-600 text-white shadow-sm' }
+              ].map(o => {
+                const isSel = r.status === o.v;
+                const cls = isSel ? o.on : 'bg-white dark:bg-obsidian-800 border-slate-300 dark:border-obsidian-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-obsidian-700';
+                return `<button type="button" data-act="status" data-id="${c.id}" data-val="${o.v}" class="px-3 py-1.5 text-xs font-semibold rounded-lg border flex items-center gap-1.5 transition-all ${cls}"><i data-lucide="${o.i}" class="w-3.5 h-3.5"></i>${o.l}</button>`;
+              }).join('')}
+            </div>
+
+            ${showExtras ? `
+              <!-- Audit Evidence Guidance Box -->
+              <div class="rounded-xl bg-slate-50 dark:bg-obsidian-800/70 border border-slate-200/80 dark:border-obsidian-700 p-3 text-xs space-y-1">
+                <div class="flex items-start gap-2">
+                  <i data-lucide="file-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0"></i>
+                  <div><strong class="text-slate-800 dark:text-slate-200">Audit Evidence Required:</strong> <span class="text-slate-600 dark:text-slate-400">${esc(c.evidence)}</span></div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5 text-accent-600 dark:text-blue-400 mt-0.5 shrink-0"></i>
+                  <div><strong class="text-slate-800 dark:text-slate-200">Remediation Action:</strong> <span class="text-slate-600 dark:text-slate-400">${esc(c.action)}</span></div>
+                </div>
+              </div>
+
+              <!-- Owner, Target Date & Notes -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+                <div class="sm:col-span-6">
+                  <input type="text" data-act="note" data-id="${c.id}" value="${escAttr(r.note)}" placeholder="Document evidence URL, policy ref, or notes..." class="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-obsidian-600 rounded-lg bg-slate-50 dark:bg-obsidian-800 focus:bg-white dark:focus:bg-obsidian-900 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <input type="text" data-act="owner" data-id="${c.id}" value="${escAttr(r.owner)}" placeholder="Owner (e.g. CISO)" class="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-obsidian-600 rounded-lg bg-slate-50 dark:bg-obsidian-800 focus:bg-white dark:focus:bg-obsidian-900 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <input type="date" data-act="dueDate" data-id="${c.id}" value="${escAttr(r.dueDate)}" title="Target completion date" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 dark:border-obsidian-600 rounded-lg bg-slate-50 dark:bg-obsidian-800 focus:bg-white dark:focus:bg-obsidian-900 focus:outline-none focus:ring-2 focus:ring-accent-500" />
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      // Bulk actions
+      container.querySelectorAll('.bulk-btn').forEach(btn => btn.addEventListener('click', () => {
+        const val = btn.dataset.bulk;
+        getApplicableControls().filter(c => c.domain === state.activeDomain).forEach(c => {
+          getResp(c.id).status = val;
+        });
+        saveState();
+        updateChrome();
+        renderAudit();
+        toast(val ? 'Marked domain controls as Implemented' : 'Cleared domain responses');
+      }));
+
+      // Control handlers
+      container.querySelectorAll('button[data-act="status"]').forEach(b => b.addEventListener('click', () => {
+        const r = getResp(b.dataset.id);
+        r.status = r.status === b.dataset.val ? '' : b.dataset.val;
+        saveState();
+        updateChrome();
+        renderAudit();
+      }));
+      ['note', 'owner', 'dueDate'].forEach(field => {
+        container.querySelectorAll(`input[data-act="${field}"]`).forEach(inp => {
+          inp.addEventListener(field === 'dueDate' ? 'change' : 'input', () => {
+            getResp(inp.dataset.id)[field] = inp.value;
+            saveState();
+          });
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. EXECUTIVE DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const m = computeMetrics();
+      const org = state.profile.orgName || 'Unnamed Organization';
+      const roleLabels = { fiduciary: 'Data Fiduciary', sdf: 'Significant Data Fiduciary', processor: 'Data Processor', consent_manager: 'Consent Manager' };
+      document.getElementById('dashOrgTitle').textContent = `${org}`;
+      document.getElementById('dashOrgMeta').textContent = `${state.profile.sector} · ${roleLabels[state.profile.role]} · Assessed ${state.profile.assessmentDate || TODAY}${state.profile.assessorName ? ' · Lead: ' + state.profile.assessorName : ''}`;
+
+      document.getElementById('kpiScore').textContent = `${m.score}%`;
+      const bandEl = document.getElementById('kpiBand');
+      bandEl.textContent = m.band.label;
+      bandEl.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${m.band.cls}`;
+
+      document.getElementById('kpiMaxExposure').textContent = m.highestRiskTier > 0 ? `₹${m.highestRiskTier} Cr` : '₹0 Cr';
+      document.getElementById('kpiGapsSub').textContent = m.highestRiskTier > 0 ? `${m.gap} gap${m.gap === 1 ? '' : 's'} · ${m.partial} partial findings` : 'No active gap exposure';
+      document.getElementById('kpiCompletion').textContent = `${m.completion}%`;
+      document.getElementById('kpiCompletionSub').textContent = `${m.assessed} of ${m.effectiveTotal} applicable controls`;
+      document.getElementById('kpiDays').textContent = getDaysLeft();
+
+      const textColor = state.dark ? '#cbd5e1' : '#334155';
+      const gridColor = state.dark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
+
+      // Bar Chart
+      const ctxBar = document.getElementById('domainBarChart').getContext('2d');
+      if (barChart) barChart.destroy();
+      barChart = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: m.domainScores.map(d => d.short),
+          datasets: [{
+            label: 'Readiness %',
+            data: m.domainScores.map(d => d.score),
+            backgroundColor: m.domainScores.map(d => d.score >= 85 ? '#059669' : d.score >= 65 ? '#2563eb' : d.score >= 40 ? '#d97706' : '#dc2626'),
+            borderRadius: 6,
+            maxBarThickness: 26
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { beginAtZero: true, max: 100, ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor, font: { size: 11, weight: '600' } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` Readiness: ${c.raw}%` } } }
+        }
+      });
+
+      // Donut Chart
+      const ctxDonut = document.getElementById('statusDonutChart').getContext('2d');
+      if (donutChart) donutChart.destroy();
+      donutChart = new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+          labels: ['Implemented', 'Partial', 'Gap', 'Unanswered'],
+          datasets: [{
+            data: [m.implemented, m.partial, m.gap, m.unanswered],
+            backgroundColor: ['#059669', '#f59e0b', '#e11d48', state.dark ? '#334155' : '#cbd5e1'],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      document.getElementById('donutLegend').innerHTML = [
+        { l: 'Implemented', v: m.implemented, c: 'bg-emerald-500' },
+        { l: 'Partial', v: m.partial, c: 'bg-amber-500' },
+        { l: 'Gap', v: m.gap, c: 'bg-rose-600' },
+        { l: 'Unanswered', v: m.unanswered, c: 'bg-slate-400' }
+      ].map(x => `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-obsidian-800"><span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300"><span class="w-2.5 h-2.5 rounded-full ${x.c}"></span>${x.l}</span><span class="font-mono font-bold text-slate-900 dark:text-white">${x.v}</span></div>`).join('');
+
+      // Penalty Grid
+      document.getElementById('penaltyGrid').innerHTML = PENALTY_TIERS.map(pt => {
+        const s = m.tierStats[pt.tier] || { g:0, p:0, u:0 };
+        const cls = s.g > 0
+          ? 'border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/30'
+          : s.p > 0
+            ? 'border-amber-200 bg-amber-50/70 dark:border-amber-900 dark:bg-amber-950/30'
+            : 'border-emerald-200 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20';
+        const pill = s.g > 0
+          ? `<span class="text-rose-700 dark:text-rose-300 font-bold">${s.g} open gap${s.g > 1 ? 's' : ''}</span>`
+          : s.p > 0
+            ? `<span class="text-amber-700 dark:text-amber-300 font-bold">${s.p} partial</span>`
+            : s.u > 0
+              ? `<span class="text-slate-500 dark:text-slate-400 font-medium">${s.u} unanswered</span>`
+              : `<span class="text-emerald-700 dark:text-emerald-300 font-bold">Clear</span>`;
+        return `
+          <div class="rounded-xl border p-4 ${cls}">
+            <div class="text-xs font-bold text-slate-900 dark:text-white">${esc(pt.label)}</div>
+            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${esc(pt.ref)}</div>
+            <div class="text-lg font-extrabold font-mono text-slate-900 dark:text-white mt-2">${pt.max}</div>
+            <div class="text-[11px] mt-1">${pill}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. ACTION PLAN / ROADMAP
+    // =========================================================================
+    function renderRoadmap() {
+      const tf = document.getElementById('rmFilterTier').value;
+      const sf = document.getElementById('rmFilterStatus').value;
+      let rows = getApplicableControls().filter(c => getResp(c.id).status !== 'na');
+      if (tf !== 'all') rows = rows.filter(c => String(c.penaltyTier) === tf);
+      if (sf === 'actionable') rows = rows.filter(c => ['gap', 'partial', ''].includes(getResp(c.id).status));
+      else if (sf === 'gap') rows = rows.filter(c => getResp(c.id).status === 'gap');
+      else if (sf === 'partial') rows = rows.filter(c => getResp(c.id).status === 'partial');
+      else if (sf === 'unanswered') rows = rows.filter(c => !getResp(c.id).status);
+
+      const rank = s => s === 'gap' ? 0 : s === 'partial' ? 1 : !s ? 2 : 3;
+      rows.sort((a, b) => (b.penaltyTier - a.penaltyTier) || (rank(getResp(a.id).status) - rank(getResp(b.id).status)));
+      document.getElementById('rmCountBadge').textContent = `${rows.length} item${rows.length === 1 ? '' : 's'}`;
+
+      const body = document.getElementById('roadmapTableBody');
+      if (rows.length === 0) {
+        body.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">No items match these filters.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map(c => {
+        const r = getResp(c.id);
+        const sBadge = r.status === 'implemented'
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-semibold">Implemented</span>'
+          : r.status === 'partial'
+            ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-semibold">Partial</span>'
+            : r.status === 'gap'
+              ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-semibold">Gap</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-obsidian-800 dark:text-slate-400 font-semibold">Unanswered</span>';
+        const pTxt = c.penaltyTier >= 250 ? 'P0 · ₹250 Cr' : c.penaltyTier >= 200 ? 'P1 · ₹200 Cr' : c.penaltyTier === 150 ? 'P2 · ₹150 Cr' : 'P3 · ₹50 Cr';
+        const pCls = c.penaltyTier >= 200 ? 'text-rose-700 dark:text-rose-400' : c.penaltyTier === 150 ? 'text-amber-700 dark:text-amber-400' : 'text-blue-700 dark:text-blue-400';
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-obsidian-800/50 transition-colors">
+            <td class="py-3 px-3 align-top whitespace-nowrap font-mono font-bold ${pCls}">${pTxt}</td>
+            <td class="py-3 px-3 align-top whitespace-nowrap"><span class="font-mono text-[11px] bg-slate-100 dark:bg-obsidian-800 px-1.5 py-0.5 rounded">${esc(c.ref)}</span></td>
+            <td class="py-3 px-3 align-top">
+              <div class="font-bold text-slate-900 dark:text-white">${esc(c.title)}</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-0.5">${esc(c.action)}</div>
+              ${r.note ? `<div class="text-[11px] text-accent-700 dark:text-blue-300 mt-1">Note: ${esc(r.note)}</div>` : ''}
+            </td>
+            <td class="py-3 px-3 align-top whitespace-nowrap">${sBadge}</td>
+            <td class="py-3 px-3 align-top whitespace-nowrap text-slate-600 dark:text-slate-300">
+              <div class="font-semibold">${r.owner ? esc(r.owner) : '<span class="text-slate-400 font-normal">Unassigned</span>'}</div>
+              ${r.dueDate ? `<div class="text-[11px] font-mono text-slate-400 mt-0.5">Due: ${esc(r.dueDate)}</div>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. DEMOS, EXPORTS, IMPORTS & BOARD SUMMARY
+    // =========================================================================
+    function loadDemoSaas(goDash) {
+      state.profile = {
+        orgName: 'BharatCloud SaaS Pvt. Ltd.',
+        sector: 'SaaS / Technology',
+        assessorName: 'Ananya Verma (Legal & Security)',
+        assessmentDate: TODAY,
+        role: 'fiduciary',
+        children: false,
+        thirdSchedule: false,
+        crossBorder: true,
+        consentMgrUse: false,
+        processors: true,
+        ai: true
+      };
+      state.responses = {
+        'GOV-01': { status: 'partial', note: 'Product DB mapped; HR & support pending.', owner: 'Legal', dueDate: '2027-01-31' },
+        'GOV-02': { status: 'implemented', note: 'Published privacy@bharatcloud.in.', owner: 'Legal', dueDate: '' },
+        'GOV-03': { status: 'partial', note: 'Cloud DPAs signed; 4 SaaS vendors pending.', owner: 'Procurement', dueDate: '2027-02-15' },
+        'GOV-04': { status: 'implemented', note: 'Board privacy charter approved Q3 2026.', owner: 'COO', dueDate: '' },
+        'NOT-01': { status: 'gap', note: 'Privacy notice still embedded in ToS.', owner: 'Product', dueDate: '2027-02-28' },
+        'NOT-02': { status: 'gap', note: 'English only; regional toggle planned.', owner: 'Product', dueDate: '2027-03-31' },
+        'NOT-03': { status: 'partial', note: 'Legacy email campaign drafted.', owner: 'Marketing', dueDate: '2027-03-15' },
+        'CON-01': { status: 'implemented', note: 'Unbundled sign-up consent live.', owner: 'Product', dueDate: '' },
+        'CON-02': { status: 'partial', note: 'Email opt-out live; API revocation queued.', owner: 'Eng', dueDate: '2027-02-20' },
+        'CON-03': { status: 'implemented', note: 'HR s.7 legitimate uses documented.', owner: 'Legal', dueDate: '' },
+        'SEC-01': { status: 'implemented', note: 'AES-256 at rest, TLS 1.3 in transit.', owner: 'CISO', dueDate: '' },
+        'SEC-02': { status: 'implemented', note: 'SSO + hardware MFA on all prod systems.', owner: 'CISO', dueDate: '' },
+        'SEC-03': { status: 'partial', note: 'CloudTrail on; SIEM anomaly alerts WIP.', owner: 'SecOps', dueDate: '2027-02-10' },
+        'SEC-04': { status: 'implemented', note: 'Daily immutable backups; tested Q4 2026.', owner: 'SRE', dueDate: '' },
+        'SEC-05': { status: 'gap', note: 'App logs currently retained 90 days only.', owner: 'SRE', dueDate: '2027-01-25' },
+        'SEC-06': { status: 'partial', note: 'SOC 2 collected for tier-1 vendors.', owner: 'SecOps', dueDate: '2027-02-28' },
+        'SEC-07': { status: 'implemented', note: 'Annual VAPT completed Nov 2026.', owner: 'SecOps', dueDate: '' },
+        'BR-01': { status: 'partial', note: 'Draft Rule 7(1) template prepared.', owner: 'Legal', dueDate: '2027-02-15' },
+        'BR-02': { status: 'gap', note: '72-hour DPB filing SOP pending sign-off.', owner: 'CISO', dueDate: '2027-01-30' },
+        'BR-03': { status: 'implemented', note: 'CERT-In 6-hour escalation tested.', owner: 'SecOps', dueDate: '' },
+        'RET-01': { status: 'implemented', note: 'Schema validation & OTP verification active.', owner: 'Product', dueDate: '' },
+        'RET-02': { status: 'partial', note: 'Manual purge; automating Q1 2027.', owner: 'Eng', dueDate: '2027-03-10' },
+        'RTS-01': { status: 'partial', note: 'Ticket-based manual DSAR export.', owner: 'Support', dueDate: '2027-03-01' },
+        'RTS-02': { status: 'implemented', note: 'Self-service edit & delete live.', owner: 'Product', dueDate: '' },
+        'RTS-03': { status: 'implemented', note: 'Zendesk SLA set to 30 days (<90-day cap).', owner: 'Support', dueDate: '' },
+        'RTS-04': { status: 'gap', note: 'Nominee workflow not designed yet.', owner: 'Product', dueDate: '2027-04-01' },
+        'XB-01': { status: 'implemented', note: 'Primary DB in Mumbai (ap-south-1).', owner: 'SRE', dueDate: '' },
+        'AI-01': { status: 'partial', note: 'Zero-retention LLM API terms in review.', owner: 'AI Lead', dueDate: '2027-02-20' }
+      };
+      saveState();
+      updateChrome();
+      switchTab(goDash ? 'dashboard' : 'profile');
+      toast('Loaded sample SaaS readiness audit');
+    }
+
+    function loadDemoEcom(goDash) {
+      state.profile = {
+        orgName: 'KartIndia Retail Platform Ltd.',
+        sector: 'E-Commerce / D2C',
+        assessorName: 'Privacy Governance Office',
+        assessmentDate: TODAY,
+        role: 'sdf',
+        children: true,
+        thirdSchedule: true,
+        crossBorder: true,
+        consentMgrUse: true,
+        processors: true,
+        ai: true
+      };
+      state.responses = {
+        'GOV-01': { status: 'implemented', note: 'Automated RoPA maintained.', owner: 'DPO', dueDate: '' },
+        'GOV-02': { status: 'implemented', note: 'DPO contact in app & website footer.', owner: 'DPO', dueDate: '' },
+        'GOV-03': { status: 'implemented', note: 'DPAs executed with all logistics/cloud vendors.', owner: 'Legal', dueDate: '' },
+        'GOV-04': { status: 'implemented', note: 'Quarterly Board privacy committee.', owner: 'DPO', dueDate: '' },
+        'NOT-01': { status: 'implemented', note: 'Standalone Rule 3 notice live.', owner: 'Product', dueDate: '' },
+        'NOT-02': { status: 'partial', note: '8 regional languages live; 14 more queued.', owner: 'Product', dueDate: '2027-03-31' },
+        'NOT-03': { status: 'implemented', note: 'Legacy user re-notice sent.', owner: 'Marketing', dueDate: '' },
+        'CON-01': { status: 'implemented', note: 'Granular checkout & marketing toggles.', owner: 'Product', dueDate: '' },
+        'CON-02': { status: 'implemented', note: '1-click withdrawal in Settings.', owner: 'Eng', dueDate: '' },
+        'CON-03': { status: 'implemented', note: 's.7 register signed off.', owner: 'Legal', dueDate: '' },
+        'CON-04': { status: 'partial', note: 'Consent Manager sandbox API testing.', owner: 'Eng', dueDate: '2027-02-28' },
+        'SEC-01': { status: 'implemented', note: 'Tokenised payment & PII vaulting.', owner: 'CISO', dueDate: '' },
+        'SEC-02': { status: 'implemented', note: 'Zero-trust RBAC + hardware MFA.', owner: 'CISO', dueDate: '' },
+        'SEC-03': { status: 'implemented', note: '24x7 SOC & SIEM monitoring.', owner: 'SecOps', dueDate: '' },
+        'SEC-04': { status: 'implemented', note: 'Multi-region active-passive DR.', owner: 'SRE', dueDate: '' },
+        'SEC-05': { status: 'implemented', note: 'Immutable 400-day log retention.', owner: 'SRE', dueDate: '' },
+        'SEC-06': { status: 'implemented', note: 'Annual vendor ISO 27001 audits.', owner: 'SecOps', dueDate: '' },
+        'SEC-07': { status: 'implemented', note: 'Quarterly VAPT & bug bounty live.', owner: 'SecOps', dueDate: '' },
+        'BR-01': { status: 'implemented', note: 'SMS/email/push templates approved.', owner: 'DPO', dueDate: '' },
+        'BR-02': { status: 'implemented', note: '72-hour DPB war-room rehearsed.', owner: 'DPO', dueDate: '' },
+        'BR-03': { status: 'implemented', note: 'Joint CERT-In + DPDP drill done.', owner: 'CISO', dueDate: '' },
+        'RET-01': { status: 'implemented', note: 'Verified profile updates.', owner: 'Product', dueDate: '' },
+        'RET-02': { status: 'implemented', note: 'Automated retention jobs live.', owner: 'Data Eng', dueDate: '' },
+        'RET-03': { status: 'gap', note: '3-yr inactivity + 48h alert pipeline WIP.', owner: 'Data Eng', dueDate: '2027-02-20' },
+        'RTS-01': { status: 'implemented', note: 'Self-service DSAR download live.', owner: 'Product', dueDate: '' },
+        'RTS-02': { status: 'implemented', note: 'Instant profile edit & delete.', owner: 'Product', dueDate: '' },
+        'RTS-03': { status: 'implemented', note: '21-day internal SLA tracker.', owner: 'Support', dueDate: '' },
+        'RTS-04': { status: 'partial', note: 'Nominee UI in final QA.', owner: 'Product', dueDate: '2027-01-30' },
+        'CHD-01': { status: 'gap', note: 'Verifiable parental consent under review.', owner: 'Legal', dueDate: '2027-02-15' },
+        'CHD-02': { status: 'partial', note: 'Ad trackers disabled on known <18.', owner: 'AdTech', dueDate: '2027-03-01' },
+        'SDF-01': { status: 'implemented', note: 'India DPO appointed by Board.', owner: 'Board', dueDate: '' },
+        'SDF-02': { status: 'partial', note: 'Independent Data Auditor RFP open.', owner: 'Legal', dueDate: '2027-02-28' },
+        'SDF-03': { status: 'implemented', note: 'Annual DPIA completed Oct 2026.', owner: 'DPO', dueDate: '' },
+        'SDF-04': { status: 'partial', note: 'AI pricing model bias check WIP.', owner: 'ML Team', dueDate: '2027-03-15' },
+        'XB-01': { status: 'implemented', note: 'India region pinned for PII.', owner: 'SRE', dueDate: '' },
+        'AI-01': { status: 'implemented', note: 'Enterprise LLM DPA + PII redaction live.', owner: 'ML Team', dueDate: '' }
+      };
+      saveState();
+      updateChrome();
+      switchTab(goDash ? 'dashboard' : 'profile');
+      toast('Loaded sample E-Commerce (SDF, 2Cr+ users) audit');
+    }
+
+    function copyBoardSummary() {
+      const m = computeMetrics();
+      const org = state.profile.orgName || 'Organization';
+      const topGaps = getApplicableControls().filter(c => getResp(c.id).status === 'gap').sort((a, b) => b.penaltyTier - a.penaltyTier).slice(0, 5);
+      const txt = [
+        `DPDP Act, 2023 & Rules, 2025 — Readiness Summary (${org})`,
+        `Date: ${state.profile.assessmentDate || TODAY} | Sector: ${state.profile.sector}`,
+        `Overall Weighted Readiness: ${m.score}% (${m.band.label})`,
+        `Assessment Progress: ${m.assessed}/${m.effectiveTotal} (${m.completion}%)`,
+        `Findings: ${m.implemented} Implemented | ${m.partial} Partial | ${m.gap} Gaps | ${m.unanswered} Unanswered`,
+        `Highest Active Penalty Tier Exposed: ${m.highestRiskTier ? 'Up to ₹' + m.highestRiskTier + ' Crore' : 'None'}`,
+        `Days to Phase 3 Core Enforcement (13 May 2027): ${getDaysLeft()} days`,
+        topGaps.length ? `\nTop Open Gaps:\n` + topGaps.map(g => `- [${g.ref} · ₹${g.penaltyTier} Cr] ${g.title}`).join('\n') : `\nNo critical gaps marked.`
+      ].join('\n');
+
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        toast('Executive summary copied to clipboard');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('Executive summary copied to clipboard')).catch(fallback);
+      } else fallback();
+    }
+
+    function exportCsv() {
+      const headers = ['Control ID', 'Domain', 'Statutory Clause', 'Penalty Tier (INR Cr)', 'Control Title', 'Status', 'Owner', 'Target Date', 'Evidence / Notes', 'Required Audit Evidence', 'Recommended Action'];
+      const rows = getApplicableControls().map(c => {
+        const r = getResp(c.id);
+        return [c.id, c.domain, c.ref, c.penaltyTier, c.title, r.status || 'unanswered', r.owner, r.dueDate, r.note, c.evidence, c.action]
+          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
+      });
+      download('\uFEFF' + [headers.join(','), ...rows].join('\n'), 'dpdpshield_gap_register.csv', 'text/csv;charset=utf-8;');
+      toast('Excel-ready CSV exported');
+    }
+
+    function exportJson() {
+      const m = computeMetrics();
+      const data = {
+        schema: 'dpdpshield-v2',
+        exportedAt: new Date().toISOString(),
+        framework: 'DPDP Act, 2023 & DPDP Rules, 2025 (G.S.R. 846(E))',
+        profile: state.profile,
+        summary: { score: m.score, band: m.band.label, completion: m.completion, implemented: m.implemented, partial: m.partial, gap: m.gap, unanswered: m.unanswered },
+        responses: state.responses
+      };
+      download(JSON.stringify(data, null, 2), 'dpdpshield_assessment.json', 'application/json');
+      toast('JSON backup exported');
+    }
+
+    function handleImportJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const obj = JSON.parse(e.target.result);
+          if (obj.profile && obj.responses) {
+            state.profile = Object.assign(defaultState().profile, obj.profile);
+            state.responses = obj.responses;
+            saveState();
+            updateChrome();
+            switchTab('dashboard');
+            toast('Assessment imported successfully');
+          } else {
+            toast('Invalid JSON format');
+          }
+        } catch (err) {
+          toast('Could not parse JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function download(content, name, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function escAttr(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+    // =========================================================================
+    // 10. INIT & EVENT BINDING
+    // =========================================================================
+    function init() {
+      applyTheme();
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.dark = !state.dark;
+        applyTheme();
+        saveState();
+        if (state.activeTab === 'dashboard') renderDashboard();
+      });
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileNav').classList.toggle('hidden');
+      });
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('overview'));
+
+      document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('heroStartBtn').addEventListener('click', () => switchTab('profile'));
+      document.getElementById('heroDemoSaasBtn').addEventListener('click', () => loadDemoSaas(true));
+      document.getElementById('heroDemoEcomBtn').addEventListener('click', () => loadDemoEcom(true));
+      document.getElementById('btnStartAudit').addEventListener('click', () => switchTab('audit'));
+      document.getElementById('btnGoDashboard').addEventListener('click', () => switchTab('dashboard'));
+      document.getElementById('btnGoRoadmap').addEventListener('click', () => switchTab('roadmap'));
+
+      // Profile Inputs
+      const bindP = (id, key, isCb) => {
+        document.getElementById(id).addEventListener(isCb ? 'change' : 'input', e => {
+          state.profile[key] = isCb ? e.target.checked : e.target.value;
+          saveState(); syncProfileUI(); updateChrome();
+        });
+      };
+      bindP('orgName', 'orgName', false);
+      bindP('sector', 'sector', false);
+      bindP('assessorName', 'assessorName', false);
+      bindP('assessmentDate', 'assessmentDate', false);
+      bindP('flagChildren', 'children', true);
+      bindP('flagThirdSchedule', 'thirdSchedule', true);
+      bindP('flagCrossBorder', 'crossBorder', true);
+      bindP('flagConsentManagerUse', 'consentMgrUse', true);
+      bindP('flagProcessors', 'processors', true);
+      bindP('flagAi', 'ai', true);
+      document.querySelectorAll('input[name="role"]').forEach(r => r.addEventListener('change', e => {
+        if (e.target.checked) { state.profile.role = e.target.value; saveState(); syncProfileUI(); updateChrome(); }
+      }));
+
+      // Demos & Reset
+      document.getElementById('btnDemoSaas').addEventListener('click', () => loadDemoSaas(false));
+      document.getElementById('btnDemoEcom').addEventListener('click', () => loadDemoEcom(false));
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        const dark = state.dark;
+        state = defaultState(); state.dark = dark;
+        saveState(); syncProfileUI(); updateChrome();
+        toast('All assessment data cleared');
+      });
+
+      // Audit Controls
+      document.getElementById('searchControls').addEventListener('input', renderAudit);
+      document.getElementById('filterAuditStatus').addEventListener('change', renderAudit);
+      document.getElementById('toggleRapidMode').addEventListener('click', () => {
+        state.rapidMode = !state.rapidMode;
+        saveState(); renderAudit();
+      });
+
+      // Dashboard & Roadmap
+      document.getElementById('btnCopySummary').addEventListener('click', copyBoardSummary);
+      document.getElementById('btnDashPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnRoadmapPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnExportJson').addEventListener('click', exportJson);
+      document.getElementById('rmFilterTier').addEventListener('change', renderRoadmap);
+      document.getElementById('rmFilterStatus').addEventListener('change', renderRoadmap);
+
+      document.getElementById('importJsonInputOverview').addEventListener('change', e => handleImportJson(e.target.files[0]));
+      document.getElementById('importJsonInputRoadmap').addEventListener('change', e => handleImportJson(e.target.files[0]));
+
+      // Keyboard shortcut '/' for search when in Audit view
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && state.activeTab === 'audit' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          document.getElementById('searchControls').focus();
+        }
+      });
+
+      switchTab(state.activeTab || 'overview');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
